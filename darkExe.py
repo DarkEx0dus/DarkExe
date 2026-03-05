@@ -64,7 +64,7 @@ def main():
     banner()
 
     receiver = input("target email: ")
-    html_file = "test.html"
+    html_file = "dark.html"
     count = int(input("How many emails to send: "))
 
     smtp_server = "smtp.gmail.com"
