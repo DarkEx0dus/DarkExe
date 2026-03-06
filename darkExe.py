@@ -63,36 +63,38 @@ def main():
     install_dependencies()
     banner()
 
-    receiver = input("target email: ")
-    html_file = "dark.html"
-    count = int(input("How many emails to send: "))
+    while True:
 
-    smtp_server = "smtp.gmail.com"
-    port = 587
+        receiver = input("target email: ")
+        html_file = "dark.html"
+        count = int(input("How many emails to send: "))
 
-    sender = input("Sender Gmail: ")
-    password = input("App Password: ")
+        smtp_server = "smtp.gmail.com"
+        port = 587
 
-    html_content = load_html(html_file)
+        sender = input("Sender Gmail: ")
+        password = input("App Password: ")
 
-    print(f"\n[+] Sending {count} spamming emails...\n")
+        html_content = load_html(html_file)
 
-    for i in range(count):
-        send_mail(
-            smtp_server,
-            port,
-            sender,
-            password,
-            receiver,
-            "Cybersecurity ",
-            html_content
-        )
+        print(f"\n[+] Sending {count} spamming emails...\n")
 
-        print(f"[+] Sent target email {i+1}")
-        time.sleep(1)
+        for i in range(count):
+            send_mail(
+                smtp_server,
+                port,
+                sender,
+                password,
+                receiver,
+                "Cybersecurity ",
+                html_content
+            )
 
-    print("\n[✓] Spam Complete.")
+            print(f"[+] Sent target email {i+1}")
+            time.sleep(1)
 
+        print("\n[✓] Spam Complete.")
+        print("Restarting tool...\n")
 
 if __name__ == "__main__":
     main()
